@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#19213a">
+<title>SPIN · 旋风乒乓 3.2.1 · 海岸巡回赛</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='27' cy='19' r='18' fill='%23ef4529'/%3E%3Cpath d='M12 26L23 35 8 47 2 41Z' fill='%23232221'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="ic-mark" viewBox="0 0 54 43"><g fill="currentColor" stroke="none">
+<path d="M16 22C17 10 29-1 41 2c13 3 14 16 5 25-5 5-11 7-17 7Z"/>
+<path d="M14 24l12 11-5 2-4-1-10 7-5-5 10-8ZM0 15h14l-2 4H0Zm6-8h14l-3.4 4H6Z"/>
+<circle cx="43" cy="38" r="4.5"/></g></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-7-2-10-1v14c3-1 8-1 10 1 2-2 7-2 10-1V5c-3-1-8-1-10 1Zm0 0v14"/></symbol>
+<symbol id="ic-vol" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="ic-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0 6 6m0-6-6 6"/></symbol>
+<symbol id="ic-max" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="ic-min" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+<symbol id="ic-add" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="ic-join" viewBox="0 0 24 24"><path d="M4 20v-1c0-3 2-5 5-5h3c3 0 5 2 5 5v1M17 4a4 4 0 0 1 0 7m1 3q4 1 4 6"/><circle cx="10" cy="7.5" r="3.8"/></symbol>
+<symbol id="ic-practice" viewBox="0 0 24 24"><path d="M3 19 7 15c-2-4 0-9 4-11 4-2 8-1 10 3 2 4-1 9-6 11h-4l-5 4Z M7 14l5 4"/><circle cx="19" cy="20" r="2"/></symbol>
+<symbol id="ic-wifi" viewBox="0 0 24 24"><path d="M2 8c5-5 15-5 20 0M5.5 12a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 20h.01" stroke-width="2.5"/></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10h-6v-6H9v6H3Z"/></symbol>
+<symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+</svg>
+<canvas id="vista" aria-hidden="true"></canvas>
+<canvas id="arena" tabindex="-1" aria-label="乒乓球台，移动鼠标或横滑走位，点击或按空格发球"></canvas>
+<main id="home">
+  <header><div class="brand"><svg><use href="#ic-mark"/></svg><b>SPIN</b></div></header>
+  <section class="menu">
+    <div class="eyebrow"><i></i>COASTAL TOUR</div>
+    <h1>旋风乒乓</h1>
+    <div id="choices" role="group" aria-label="陪练难度"><button id="lv0">入门</button><button id="lv1">进阶</button><button id="lv2">挑战</button></div>
+    <div class="actions">
+      <button class="btn primary" id="practice"><svg><use href="#ic-practice"/></svg>单人开赛 <svg class="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <div class="pair"><button class="btn light" id="drill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>定点训练</button><button id="deuce" class="btn light"><svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7M17 5h4q0 7-5 7M12 14v5m-5 2h10"/></svg>赛点挑战</button></div>
+      <div class="friends">
+        <button id="create"><svg><use href="#ic-add"/></svg>创建房间</button>
+        <button id="join"><svg><use href="#ic-join"/></svg>加入房间</button>
+      </div>
+    </div>
+  </section>
+  <aside id="venues" aria-label="选择场地">
+    <button id="prevVenue" aria-label="上一个球场"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><strong id="venueName" aria-live="polite">落日海湾</strong>
+    <div class="dots"><button id="dot0" aria-label="落日海湾"></button><button id="dot1" aria-label="晴岚灯塔"></button><button id="dot2" aria-label="霓虹天际"></button></div></div>
+    <button id="nextVenue" aria-label="下一个球场"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </aside>
+  <footer><svg><use href="#ic-wifi"/></svg><span id="connection">检测连接中</span><em></em><span>11 分制</span><button id="directHost" hidden>好友直连</button></footer>
+</main>
+<section id="play" hidden>
+  <div class="gameTop"><button class="round" id="exit" title="返回大厅" aria-label="返回大厅"><svg><use href="#ic-home"/></svg></button><button class="round" id="pause" title="暂停" aria-label="暂停"><svg><use href="#ic-pause"/></svg></button></div>
+  <button id="camera" class="round" aria-label="切换视角" title="切换视角 (C)"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  <div id="board"><div id="lhs"><i></i><span>我</span></div><strong id="mine">0</strong><b>:</b><strong id="theirs">0</strong><div id="rhs"><span>陪练</span><i></i></div></div>
+  <div id="subboard"></div>
+  <div id="notice" hidden aria-live="polite"></div>
+  <div id="ticker"><span id="spin"></span><span id="stats"></span></div>
+  <div id="guide"></div>
+  <div id="contact" hidden aria-hidden="true"></div>
+  <div id="batZone" hidden aria-hidden="true"></div>
+  <div id="batMark" hidden aria-hidden="true"></div>
+  <div id="meter" hidden><span id="instruction"></span><div id="rail"><i></i><b></b></div></div>
+  <div id="feedback" hidden></div>
+  <button id="strike" aria-label="挥拍">挥拍</button>
+  <div id="toolbox"><div id="shots" role="group" aria-label="选择回球技术"></div></div>
+  <div id="cue" hidden></div>
+  <div id="podium" hidden><div><small>SPIN　/　海岸巡回赛</small><strong id="champ"></strong></div><button id="skip">查看战报　›</button></div>
+</section>
+<nav><button id="mixing" class="round" title="声音设置与试听" aria-label="声音设置与试听"><svg viewBox="0 0 24 24"><path d="M4 5v6m0 5v3M12 4v2m0 5v9M20 5v8m0 5v2"/><circle cx="4" cy="13.5" r="2.5"/><circle cx="12" cy="8.5" r="2.5"/><circle cx="20" cy="15.5" r="2.5"/></svg></button><button class="help" id="how" aria-label="玩法说明"><svg><use href="#ic-book"/></svg><span>玩法说明</span></button><button class="round" id="sound" title="关闭音效" aria-label="关闭音效"><svg><use href="#ic-vol"/></svg></button><button class="round" id="full" title="全屏" aria-label="全屏"><svg><use href="#ic-max"/></svg></button></nav>
+<dialog id="modal" aria-labelledby="title"><div class="dialogin">
+  <button id="close" aria-label="关闭" class="round"><svg><use href="#ic-x"/></svg></button>
+  <div class="eyebrow"><i></i><span id="label">SPIN</span></div>
+  <h2 id="title"></h2><div id="content"></div>
+</div></dialog>
+<div id="toast" role="status"></div>
+<script src="engine.js"></script>
+<script src="three.js"></script>
+<script src="mascot.js"></script>
+<script src="rig.js"></script>
+<script src="flat.js"></script>
+<script src="coast.js"></script>
+<script src="stands.js"></script>
+<script src="view.js"></script>
+<script src="net.js"></script>
+<script src="controls.js"></script>
+<script src="samples.js"></script>
+<script src="soundscape.js"></script>
+<script src="game.js"></script>
+</body></html>
